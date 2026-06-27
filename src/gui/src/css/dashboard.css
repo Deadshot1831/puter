@@ -978,6 +978,22 @@ input.myapps-search::placeholder {
         transform: translateX(0);
     }
 
+    /* Backdrop overlay when sidebar is open on mobile */
+    .dashboard-sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 98;
+    }
+
+    .dashboard-sidebar-overlay.visible {
+        display: block;
+    }
+
     .dashboard-content {
         padding: 64px 16px 24px;
     }

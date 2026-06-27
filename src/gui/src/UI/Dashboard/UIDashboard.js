@@ -79,6 +79,7 @@ async function UIDashboard (options) {
         h += '</button>';
 
         // Sidebar
+        h += '<div class="dashboard-sidebar-overlay"></div>';
         h += '<div class="dashboard-sidebar hide-scrollbar">';
             // Sidebar header with logo and collapse toggle
             h += '<div class="dashboard-sidebar-header">';
@@ -318,12 +319,14 @@ async function UIDashboard (options) {
         // Close sidebar on mobile after selection
         $el_window.find('.dashboard-sidebar').removeClass('open');
         $el_window.find('.dashboard-sidebar-toggle').removeClass('open');
+        $el_window.find('.dashboard-sidebar-overlay').removeClass('visible');
     });
 
     // Mobile toggle handler
     $el_window.on('click', '.dashboard-sidebar-toggle', function () {
         $(this).toggleClass('open');
         $el_window.find('.dashboard-sidebar').toggleClass('open');
+        $el_window.find('.dashboard-sidebar-overlay').toggleClass('visible');
     });
 
     // Desktop sidebar collapse toggle
@@ -356,6 +359,7 @@ async function UIDashboard (options) {
             && $el_window.find('.dashboard-sidebar').hasClass('open') ) {
             $el_window.find('.dashboard-sidebar').removeClass('open');
             $el_window.find('.dashboard-sidebar-toggle').removeClass('open');
+            $el_window.find('.dashboard-sidebar-overlay').removeClass('visible');
         }
     });
 
